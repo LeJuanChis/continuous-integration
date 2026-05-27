@@ -30,6 +30,8 @@ proyecto-docker-universidad/
 ├── frontend/
 │   ├── Dockerfile
 │   └── index.html
+|   └── css/
+|       └── index.css
 ├── docker-compose.yml
 ├── README.md
 └── .gitignore
