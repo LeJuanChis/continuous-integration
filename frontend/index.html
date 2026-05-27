@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Seguridad Vial</title>
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Monitoreo de Seguridad Vial</h1>
+    <p>Proyecto universitario usando Docker, FastAPI y Nginx</p>
+</header>
+
+<main>
+    <h2>Panel de demostración</h2>
+
+    <p>
+        Esta interfaz consulta una API dentro de otro contenedor Docker.
+        El objetivo es demostrar una arquitectura básica separada en frontend y backend.
+    </p>
+
+    <div class="card">
+        <h3>Consultar evento de monitoreo</h3>
+        <button onclick="consultarAPI()">Consultar API</button>
+        <pre id="resultado">Haz clic en el botón para consultar el backend...</pre>
+    </div>
+</main>
+
+<script>
+    async function consultarAPI() {
+        const resultado = document.getElementById('resultado');
+
+        try {
+            const response = await fetch('http://localhost:8000/api/monitoring/demo');
+            const data = await response.json();
+
+            resultado.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+            resultado.textContent = 'Error consultando la API: ' + error.message;
+        }
+    }
+</script>
+
+</body>
+</html>
